@@ -4,5 +4,5 @@ djangorestframework-simplejwt>=5.5.1,<5.6
 psycopg[binary]>=3.2,<4
 openpyxl>=3.1.5,<3.2
 django-cors-headers>=4.7,<5
-gunicorn>=23,<27
+gunicorn>=25.1,<27
 whitenoise>=6.9,<7
