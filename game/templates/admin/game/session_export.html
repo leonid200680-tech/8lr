@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% for pk in selected %}
+        <input type="hidden" name="{{ checkbox_name }}" value="{{ pk }}">
+    {% endfor %}
+    <input type="hidden" name="select_across" value="{{ select_across }}">
+    <input type="hidden" name="action" value="export_xlsx">
+    <input type="submit" class="default" name="download" value="Скачать XLSX">
+</form>
+{% endblock %}
