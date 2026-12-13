@@ -24,7 +24,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-game}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
-      - "127.0.0.1:${GAME_PORT:-8000}:8000"
+      - "127.0.0.1:${GAME_PORT:-8001}:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/static/admin/css/base.css', timeout=3).close()"]
       interval: 5s

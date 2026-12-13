@@ -9,18 +9,23 @@ Django REST Framework предоставляет API с JWT, Django Admin — у
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up --build --wait
+```
+
+Для первого входа один раз создайте администратора.
+
+```powershell
 docker compose exec web python manage.py createsuperuser
 ```
 
-Админ-панель открывается по адресу [localhost:8000/admin](http://localhost:8000/admin/). Миграции и сборка статики выполняются при запуске. Docker хранит данные PostgreSQL в отдельном томе. Значения из `.env.example` предназначены для локального запуска.
+Админ-панель открывается по адресу [localhost:8001/admin](http://localhost:8001/admin/). Миграции и сборка статики выполняются при запуске. Docker хранит данные PostgreSQL в отдельном томе. Значения из `.env.example` предназначены для локального запуска.
 
-Если порт 8000 занят, укажите в `.env` свободный порт, например `GAME_PORT=8001`, затем выполните `docker compose up --wait`. API и админка будут доступны на выбранном порту.
+Если порт 8001 занят, укажите в `.env` свободный порт, например `GAME_PORT=8002`, затем выполните `docker compose up --wait`. API и админка будут доступны на выбранном порту.
 
 Если игра открыта, например, на `http://localhost:5173`, установите `CORS_ALLOWED_ORIGINS=http://localhost:5173` в `.env` и выполните `docker compose up --wait`. Несколько разрешённых адресов можно перечислить через запятую.
 
 ## API
 
-Базовый адрес — `http://localhost:8000/api/`. Для запросов игрока передавайте `Authorization: Bearer <access>`. Тела запросов отправляйте с `Content-Type: application/json`.
+Базовый адрес — `http://localhost:8001/api/`. Для запросов игрока передавайте `Authorization: Bearer <access>`. Тела запросов отправляйте с `Content-Type: application/json`.
 
 | Метод и путь | Доступ | Данные или результат |
 | --- | --- | --- |
