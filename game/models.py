@@ -13,7 +13,6 @@ class TimeStampedModel(models.Model):
     class Meta:
         abstract = True
 
-
 class UserProfile(TimeStampedModel):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     avatar = models.URLField(blank=True, validators=[URLValidator(schemes=["http", "https"])])
